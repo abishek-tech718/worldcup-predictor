@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>World Cup 2026 — Match Predictor</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#06090f;
+  --bg2:#0c1220;
+  --bg3:#111b2e;
+  --bg4:#172038;
+  --green:#00c853;
+  --green2:#00e676;
+  --gold:#ffd600;
+  --gold2:#ffea00;
+  --blue:#1565c0;
+  --blue2:#1e88e5;
+  --red:#e53935;
+  --text:#e8edf8;
+  --muted:#5a6a85;
+  --border:#1a2540;
+  --radius:14px;
+  --glow:0 0 24px rgba(0,200,83,0.18);
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* ── HEADER ── */
+header{
+  background:linear-gradient(135deg,#041628 0%,#071e3d 50%,#041628 100%);
+  border-bottom:1px solid #0d2040;
+  padding:0 2rem;
+  height:70px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:200;
+  box-shadow:0 4px 30px rgba(0,0,0,0.5);
+}
+.logo{display:flex;align-items:center;gap:14px}
+.logo-ball{
+  width:46px;height:46px;
+  background:radial-gradient(circle at 35% 35%,#fff 0%,#ddd 40%,#aaa 100%);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;
+  box-shadow:0 0 20px rgba(255,255,255,0.15);
+  animation:spin-slow 12s linear infinite;
+}
+@keyframes spin-slow{to{transform:rotate(360deg)}}
+.logo-info h1{
+  font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;color:#fff;
+}
+.logo-info p{font-size:11px;color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-weight:500}
+.header-right{display:flex;align-items:center;gap:12px}
+.model-pill{
+  background:rgba(0,200,83,0.1);border:1px solid rgba(0,200,83,0.3);
+  border-radius:20px;padding:6px 14px;
+  display:flex;align-items:center;gap:8px;font-size:12px;color:var(--green2);font-weight:500;
+}
+.pulse-dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(180deg,#071e3d 0%,var(--bg) 100%);
+  padding:3rem 2rem 2rem;text-align:center;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(0,200,83,0.07) 0%,transparent 70%);
+}
+.hero h2{
+  font-family:'Rajdhani',sans-serif;font-size:46px;font-weight:700;
+  text-transform:uppercase;letter-spacing:3px;position:relative;
+  background:linear-gradient(135deg,#fff 0%,var(--gold) 50%,#fff 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:8px;
+}
+.hero p{font-size:14px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;position:relative}
+
+/* ── STATS ROW ── */
+.stats-row{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--border);margin:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.stat-box{
+  background:var(--bg2);padding:1.4rem 1.5rem;text-align:center;
+  transition:background 0.2s;
+}
+.stat-box:hover{background:var(--bg3)}
+.stat-box .num{
+  font-family:'Rajdhani',sans-serif;font-size:38px;font-weight:700;
+  color:var(--gold);line-height:1;margin-bottom:4px;
+}
+.stat-box .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;font-weight:500}
+
+/* ── CONTAINER ── */
+.container{max-width:1100px;margin:0 auto;padding:2rem}
+
+/* ── CARD ── */
+.card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius);margin-bottom:1.5rem;overflow:hidden;
+}
+.card-head{
+  padding:1.2rem 1.8rem;
+  background:linear-gradient(90deg,var(--bg3),var(--bg2));
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:10px;
+}
+.card-head h3{
+  font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;
+  text-transform:uppercase;letter-spacing:2px;color:#fff;
+}
+.card-head .icon{
+  width:28px;height:28px;background:rgba(0,200,83,0.15);border:1px solid rgba(0,200,83,0.3);
+  border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;
+}
+.card-body{padding:1.8rem}
+
+/* ── TEAM PICKER ── */
+.match-setup{display:grid;grid-template-columns:1fr 100px 1fr;gap:1rem;align-items:end;margin-bottom:1.5rem}
+.team-picker label{
+  display:block;font-size:11px;color:var(--muted);
+  text-transform:uppercase;letter-spacing:1.5px;font-weight:600;margin-bottom:10px;
+}
+.team-picker select{
+  width:100%;padding:14px 18px;
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:10px;color:var(--text);font-size:15px;
+  font-family:'Inter',sans-serif;appearance:none;cursor:pointer;
+  transition:border-color 0.2s,box-shadow 0.2s;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235a6a85' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;
+  padding-right:40px;
+}
+.team-picker select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(0,200,83,0.1)}
+.vs-circle{
+  display:flex;align-items:center;justify-content:center;padding-bottom:3px;
+}
+.vs-circle span{
+  width:56px;height:56px;border-radius:50%;
+  background:radial-gradient(circle,var(--bg4),var(--bg3));
+  border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;color:var(--muted);
+  letter-spacing:1px;
+}
+.controls-row{display:grid;grid-template-columns:1fr 1fr auto;gap:1rem;align-items:end}
+.form-group label{
+  display:block;font-size:11px;color:var(--muted);
+  text-transform:uppercase;letter-spacing:1.5px;font-weight:600;margin-bottom:10px;
+}
+.form-group select{
+  width:100%;padding:13px 18px;
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:10px;color:var(--text);font-size:14px;font-family:'Inter',sans-serif;
+  appearance:none;cursor:pointer;
+  transition:border-color 0.2s;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235a6a85' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;padding-right:40px;
+}
+.form-group select:focus{outline:none;border-color:var(--green)}
+.predict-btn{
+  padding:13px 36px;
+  background:linear-gradient(135deg,#00c853,#00e676);
+  border:none;border-radius:10px;
+  font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;color:#000;
+  cursor:pointer;transition:all 0.2s;white-space:nowrap;
+  box-shadow:0 4px 20px rgba(0,200,83,0.3);
+}
+.predict-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,200,83,0.45)}
+.predict-btn:active{transform:translateY(0)}
+.predict-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+
+/* ── ERROR ── */
+.error-box{
+  display:none;margin-top:1rem;padding:12px 18px;
+  background:rgba(229,57,53,0.1);border:1px solid rgba(229,57,53,0.3);
+  border-radius:8px;color:#ef9a9a;font-size:13px;
+}
+
+/* ── RESULT ── */
+#result{display:none;margin-top:2rem;animation:fadeUp 0.4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+.result-banner{
+  background:linear-gradient(135deg,var(--bg3),var(--bg4));
+  border:1px solid var(--border);border-radius:var(--radius);
+  padding:2rem;margin-bottom:1.2rem;text-align:center;
+  position:relative;overflow:hidden;
+}
+.result-banner::before{
+  content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);
+  width:300px;height:200px;
+  background:radial-gradient(ellipse,rgba(0,200,83,0.08) 0%,transparent 70%);
+}
+.result-stage-badge{
+  display:inline-block;padding:4px 16px;border-radius:20px;
+  font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  background:rgba(0,200,83,0.1);border:1px solid rgba(0,200,83,0.3);color:var(--green2);
+  margin-bottom:14px;
+}
+.result-matchup{
+  font-family:'Rajdhani',sans-serif;font-size:36px;font-weight:700;
+  color:#fff;letter-spacing:2px;margin-bottom:12px;
+}
+.result-verdict{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 24px;border-radius:25px;font-size:13px;font-weight:600;
+  letter-spacing:1px;text-transform:uppercase;
+}
+.verdict-t1{background:rgba(0,200,83,0.15);border:1px solid rgba(0,200,83,0.4);color:var(--green2)}
+.verdict-t2{background:rgba(229,57,53,0.12);border:1px solid rgba(229,57,53,0.35);color:#ef9a9a}
+.verdict-draw{background:rgba(255,214,0,0.12);border:1px solid rgba(255,214,0,0.35);color:var(--gold)}
+
+/* ── PROB BARS ── */
+.prob-section{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1.2rem;
+}
+.prob-card{
+  background:var(--bg3);border:1px solid var(--border);border-radius:12px;
+  padding:1.4rem;text-align:center;position:relative;overflow:hidden;
+  transition:border-color 0.2s;
+}
+.prob-card.highlight{border-color:rgba(0,200,83,0.4);box-shadow:0 0 20px rgba(0,200,83,0.08)}
+.prob-card .pct{
+  font-family:'Rajdhani',sans-serif;font-size:52px;font-weight:700;line-height:1;margin-bottom:4px;
+}
+.prob-card .plbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;font-weight:500}
+.pct-green{color:var(--green2)}
+.pct-gold{color:var(--gold)}
+.pct-red{color:#ef9a9a}
+.prob-bar-wrap{margin-bottom:1.2rem}
+.prob-bar-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:6px;font-weight:500}
+.prob-bar{height:8px;border-radius:4px;background:var(--bg3);display:flex;gap:2px;overflow:hidden}
+.seg{height:100%;border-radius:3px;transition:width 0.9s cubic-bezier(.4,0,.2,1)}
+.seg-t1{background:linear-gradient(90deg,#00c853,#00e676)}
+.seg-draw{background:linear-gradient(90deg,#ffd600,#ffea00)}
+.seg-t2{background:linear-gradient(90deg,#e53935,#ef5350)}
+
+/* ── SCORELINE ── */
+.scoreline-card{
+  background:var(--bg3);border:1px solid var(--border);border-radius:12px;
+  padding:1.5rem;display:flex;align-items:center;justify-content:center;
+  gap:2rem;margin-bottom:1.2rem;
+}
+.score-side{text-align:center}
+.score-side .sname{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;font-weight:500}
+.score-side .snum{
+  font-family:'Rajdhani',sans-serif;font-size:52px;font-weight:700;
+  color:#fff;line-height:1;
+}
+.score-mid{text-align:center}
+.score-mid .xg-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px;font-weight:500}
+.score-mid .dash{font-family:'Rajdhani',sans-serif;font-size:28px;color:var(--muted);font-weight:700}
+
+/* ── ELO DISPLAY ── */
+.elo-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.2rem;
+}
+.elo-card{
+  background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.5rem;
+}
+.elo-card h4{
+  font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;
+  text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:1rem;
+}
+.elo-num{
+  font-family:'Rajdhani',sans-serif;font-size:30px;font-weight:700;color:var(--blue2);
+  margin-bottom:2px;
+}
+.stat-rows .sr{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:6px 0;border-bottom:1px solid rgba(26,37,64,0.8);font-size:13px;
+}
+.stat-rows .sr:last-child{border:none}
+.sr .attr{color:var(--muted);font-weight:400}
+.sr .val{font-weight:600;color:var(--text)}
+.sr .val.better{color:var(--green2)}
+.sr .val.star{color:var(--gold)}
+
+/* ── CHAMPIONS ── */
+.champ-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0.75rem}
+.champ-item{
+  background:var(--bg3);border:1px solid var(--border);border-radius:10px;
+  padding:0.9rem 1rem;display:flex;justify-content:space-between;align-items:center;
+  transition:border-color 0.2s,background 0.2s;cursor:default;
+}
+.champ-item:hover{background:var(--bg4);border-color:#2a3a5a}
+.champ-item .cname{font-size:13px;font-weight:500;color:var(--text)}
+.champ-item .ctrophies{
+  display:flex;align-items:center;gap:4px;
+  font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;color:var(--gold);
+}
+
+/* ── KEY PLAYER BADGE ── */
+.player-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 12px;border-radius:6px;
+  background:rgba(255,214,0,0.08);border:1px solid rgba(255,214,0,0.2);
+  font-size:12px;color:var(--gold);font-weight:500;margin-top:8px;
+}
+
+/* ── CONFIDENCE BAR ── */
+.conf-row{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  font-size:12px;color:var(--muted);margin-bottom:1.2rem;
+}
+.conf-bar{width:120px;height:4px;background:var(--bg3);border-radius:2px;overflow:hidden}
+.conf-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--green2));border-radius:2px;transition:width 0.8s ease}
+.conf-val{font-weight:600;color:var(--green2)}
+
+/* ── FOOTER ── */
+.footer-note{
+  text-align:center;font-size:11px;color:var(--muted);
+  padding:1.5rem;border-top:1px solid var(--border);letter-spacing:0.5px;
+}
+
+/* ── LOADER ── */
+.loader{display:none;width:20px;height:20px;border:2.5px solid rgba(0,0,0,0.3);border-top-color:#000;border-radius:50%;animation:spin 0.6s linear infinite;margin:0 auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:700px){
+  .stats-row{grid-template-columns:1fr 1fr}
+  .match-setup{grid-template-columns:1fr}
+  .controls-row{grid-template-columns:1fr}
+  .prob-section{grid-template-columns:1fr}
+  .champ-grid{grid-template-columns:1fr 1fr}
+  .elo-row{grid-template-columns:1fr}
+  .hero h2{font-size:28px}
+  .container{padding:1rem}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-ball">⚽</div>
+    <div class="logo-info">
+      <h1>World Cup Predictor</h1>
+      <p>FIFA 2026 · AI Powered</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="model-pill">
+      {% if model_trained %}
+        <div class="pulse-dot"></div>
+        Model Active · {{ model_info.accuracy }}% Accuracy
+      {% else %}
+        <div class="pulse-dot" style="background:#e53935;animation:none"></div>
+        Run python model.py first
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <h2>Predict the Beautiful Game</h2>
+  <p>1930 – 2026 · 334 Matches · 68 Nations · Elo + Poisson Model</p>
+</div>
+
+<!-- STATS -->
+<div class="stats-row">
+  <div class="stat-box"><div class="num">334</div><div class="lbl">Historical Matches</div></div>
+  <div class="stat-box"><div class="num">68</div><div class="lbl">Nations</div></div>
+  <div class="stat-box"><div class="num">{{ model_info.accuracy if model_trained else '—' }}%</div><div class="lbl">Model Accuracy</div></div>
+  <div class="stat-box"><div class="num">1930</div><div class="lbl">Data Since</div></div>
+</div>
+
+<div class="container">
+
+  <!-- PREDICTOR CARD -->
+  <div class="card">
+    <div class="card-head">
+      <div class="icon">⚡</div>
+      <h3>Match Predictor</h3>
+    </div>
+    <div class="card-body">
+
+      <div class="match-setup">
+        <div class="team-picker">
+          <label>Team 1</label>
+          <select id="team1">
+            <option value="">— Select Team —</option>
+            {% for t in teams %}<option value="{{ t }}">{{ t.replace('_',' ') }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="vs-circle"><span>VS</span></div>
+        <div class="team-picker">
+          <label>Team 2</label>
+          <select id="team2">
+            <option value="">— Select Team —</option>
+            {% for t in teams %}<option value="{{ t }}">{{ t.replace('_',' ') }}</option>{% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="form-group">
+          <label>Tournament Stage</label>
+          <select id="stage">
+            <option value="Group">Group Stage</option>
+            <option value="Quarterfinal">Quarter Final</option>
+            <option value="Semifinal">Semi Final</option>
+            <option value="Final">Final</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tournament Year</label>
+          <select id="year">
+            <option value="2026">2026 (Upcoming)</option>
+            <option value="2022">2022 Qatar</option>
+            <option value="2018">2018 Russia</option>
+          </select>
+        </div>
+        <button class="predict-btn" id="predictBtn" onclick="runPredict()">
+          <span id="btnLabel">Predict ⚡</span>
+          <div class="loader" id="btnLoader"></div>
+        </button>
+      </div>
+
+      <div class="error-box" id="errBox"></div>
+
+      <!-- RESULT -->
+      <div id="result">
+
+        <div class="result-banner">
+          <div class="result-stage-badge" id="r-stage">Group Stage</div>
+          <div class="result-matchup" id="r-matchup">Brazil vs Germany</div>
+          <div class="result-verdict" id="r-verdict">Brazil Wins</div>
+        </div>
+
+        <div class="prob-section">
+          <div class="prob-card" id="pc1">
+            <div class="pct pct-green" id="p-t1">52%</div>
+            <div class="plbl" id="pl-t1">Team 1 Win</div>
+            <div class="player-badge" id="kp1">⭐ Player</div>
+          </div>
+          <div class="prob-card">
+            <div class="pct pct-gold" id="p-draw">18%</div>
+            <div class="plbl">Draw</div>
+          </div>
+          <div class="prob-card" id="pc2">
+            <div class="pct pct-red" id="p-t2">30%</div>
+            <div class="plbl" id="pl-t2">Team 2 Win</div>
+            <div class="player-badge" id="kp2">⭐ Player</div>
+          </div>
+        </div>
+
+        <div class="prob-bar-wrap">
+          <div class="prob-bar-labels">
+            <span id="bl-t1">Team 1</span><span>Draw</span><span id="bl-t2">Team 2</span>
+          </div>
+          <div class="prob-bar">
+            <div class="seg seg-t1" id="bar-t1" style="width:33%"></div>
+            <div class="seg seg-draw" id="bar-draw" style="width:34%"></div>
+            <div class="seg seg-t2" id="bar-t2" style="width:33%"></div>
+          </div>
+        </div>
+
+        <div class="scoreline-card">
+          <div class="score-side">
+            <div class="sname" id="s-name1">Team 1</div>
+            <div class="snum" id="s-g1">1.5</div>
+          </div>
+          <div class="score-mid">
+            <div class="xg-label">Expected Goals</div>
+            <div class="dash">—</div>
+          </div>
+          <div class="score-side">
+            <div class="sname" id="s-name2">Team 2</div>
+            <div class="snum" id="s-g2">1.2</div>
+          </div>
+        </div>
+
+        <div class="conf-row">
+          <span>Model Confidence</span>
+          <div class="conf-bar"><div class="conf-fill" id="conf-fill" style="width:60%"></div></div>
+          <span class="conf-val" id="conf-val">60%</span>
+          <span>·</span>
+          <span>Elo + Poisson + Squad Quality</span>
+        </div>
+
+        <div class="elo-row">
+          <div class="elo-card" id="stats1">
+            <h4 id="s1-name">Team 1</h4>
+            <div class="elo-num" id="s1-elo">1500</div>
+            <div class="stat-rows" id="s1-rows"></div>
+          </div>
+          <div class="elo-card" id="stats2">
+            <h4 id="s2-name">Team 2</h4>
+            <div class="elo-num" id="s2-elo">1500</div>
+            <div class="stat-rows" id="s2-rows"></div>
+          </div>
+        </div>
+
+        <div class="footer-note">
+          Predictions use Elo ratings built from 334 real World Cup matches (1930–2022),
+          blended with squad quality, recent form, attack/defence ratings and Poisson goal modelling.
+          For entertainment only — football is unpredictable! 🏆
+        </div>
+
+      </div><!-- /#result -->
+    </div>
+  </div>
+
+  <!-- CHAMPIONS CARD -->
+  <div class="card">
+    <div class="card-head">
+      <div class="icon">🏆</div>
+      <h3>World Cup Champions — All Time</h3>
+    </div>
+    <div class="card-body" style="padding:1.2rem">
+      <div class="champ-grid" id="champ-grid">
+        <div style="color:var(--muted);font-size:13px">Loading…</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /.container -->
+
+<script>
+// Load champions on boot
+fetch('/history').then(r=>r.json()).then(d=>{
+  document.getElementById('champ-grid').innerHTML = d.champions.map(c=>`
+    <div class="champ-item">
+      <span class="cname">${c.team.replace(/_/g,' ')}</span>
+      <span class="ctrophies">🏆 ${c.titles}</span>
+    </div>`).join('');
+});
+
+function runPredict(){
+  const t1    = document.getElementById('team1').value;
+  const t2    = document.getElementById('team2').value;
+  const stage = document.getElementById('stage').value;
+  const year  = parseInt(document.getElementById('year').value);
+  const err   = document.getElementById('errBox');
+
+  err.style.display='none';
+  if(!t1||!t2){err.textContent='Please select both teams.';err.style.display='block';return}
+  if(t1===t2){err.textContent='Please choose two different teams.';err.style.display='block';return}
+
+  const btn=document.getElementById('predictBtn');
+  document.getElementById('btnLabel').style.display='none';
+  document.getElementById('btnLoader').style.display='block';
+  btn.disabled=true;
+
+  fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({team1:t1,team2:t2,stage,year})})
+  .then(r=>r.json()).then(d=>{
+    if(d.error){err.textContent=d.error;err.style.display='block';return}
+    renderResult(d);
+  }).catch(()=>{err.textContent='Server error. Is the app running?';err.style.display='block'})
+  .finally(()=>{
+    document.getElementById('btnLabel').style.display='inline';
+    document.getElementById('btnLoader').style.display='none';
+    btn.disabled=false;
+  });
+}
+
+function stars(n){return '★'.repeat(n)+'☆'.repeat(5-n)}
+
+function renderResult(d){
+  const n1=d.team1.replace(/_/g,' '), n2=d.team2.replace(/_/g,' ');
+
+  document.getElementById('r-stage').textContent=d.stage;
+  document.getElementById('r-matchup').textContent=`${n1}  vs  ${n2}`;
+
+  const vEl=document.getElementById('r-verdict');
+  vEl.textContent=d.prediction.replace(/_/g,' ');
+  vEl.className='result-verdict '+(d.prediction.includes(d.team1)?'verdict-t1':d.prediction.includes(d.team2)?'verdict-t2':'verdict-draw');
+
+  document.getElementById('p-t1').textContent=d.team1_win_pct+'%';
+  document.getElementById('p-draw').textContent=d.draw_pct+'%';
+  document.getElementById('p-t2').textContent=d.team2_win_pct+'%';
+  document.getElementById('pl-t1').textContent=n1+' Win';
+  document.getElementById('pl-t2').textContent=n2+' Win';
+  document.getElementById('bl-t1').textContent=n1;
+  document.getElementById('bl-t2').textContent=n2;
+
+  // highlight winner card
+  document.getElementById('pc1').classList.toggle('highlight', d.team1_win_pct>d.team2_win_pct && d.team1_win_pct>d.draw_pct);
+  document.getElementById('pc2').classList.toggle('highlight', d.team2_win_pct>d.team1_win_pct && d.team2_win_pct>d.draw_pct);
+
+  setTimeout(()=>{
+    document.getElementById('bar-t1').style.width=d.team1_win_pct+'%';
+    document.getElementById('bar-draw').style.width=d.draw_pct+'%';
+    document.getElementById('bar-t2').style.width=d.team2_win_pct+'%';
+  },50);
+
+  document.getElementById('s-name1').textContent=n1;
+  document.getElementById('s-name2').textContent=n2;
+  document.getElementById('s-g1').textContent=d.team1_expected_goals;
+  document.getElementById('s-g2').textContent=d.team2_expected_goals;
+
+  document.getElementById('conf-fill').style.width=d.confidence+'%';
+  document.getElementById('conf-val').textContent=d.confidence+'%';
+
+  // Key players
+  const kp1=d.team1_stats.key_player||'—', kp2=d.team2_stats.key_player||'—';
+  document.getElementById('kp1').textContent='⭐ '+kp1;
+  document.getElementById('kp2').textContent='⭐ '+kp2;
+
+  // Stats panels
+  function renderStats(idName,idElo,idRows,team,stats,other){
+    document.getElementById(idName).textContent=team.replace(/_/g,' ');
+    document.getElementById(idElo).textContent='Elo: '+(stats.elo||'—');
+    const rows=[
+      {l:'FIFA Rank',    v1:stats.fifa_rank,      v2:other.fifa_rank,      better:stats.fifa_rank<other.fifa_rank, fmt:v=>'#'+v},
+      {l:'World Cups',   v1:stats.world_cups,     v2:other.world_cups,     better:stats.world_cups>other.world_cups},
+      {l:'Titles 🏆',    v1:stats.titles,          v2:other.titles,          better:stats.titles>other.titles},
+      {l:'Finals',       v1:stats.finals,          v2:other.finals,          better:stats.finals>other.finals},
+      {l:'Attack',       v1:stats.attack_rating,   v2:other.attack_rating,   better:stats.attack_rating>other.attack_rating},
+      {l:'Defence',      v1:stats.defense_rating,  v2:other.defense_rating,  better:stats.defense_rating>other.defense_rating},
+      {l:'Squad Quality',v1:stats.squad_quality,   v2:other.squad_quality,   better:stats.squad_quality>other.squad_quality},
+      {l:'Recent Form',  v1:stats.recent_form,     v2:other.recent_form,     better:stats.recent_form>other.recent_form},
+      {l:'Star Rating',  v1:stars(stats.star_rating||3), v2:other.star_rating, better:false, raw:true},
+    ];
+    document.getElementById(idRows).innerHTML=rows.map(r=>`
+      <div class="sr">
+        <span class="attr">${r.l}</span>
+        <span class="val ${r.better?'better':''} ${r.l.includes('Star')?'star':''}">${r.fmt?r.fmt(r.v1):r.v1}</span>
+      </div>`).join('');
+  }
+
+  const s1={...d.team1_stats, elo:d.team1_elo};
+  const s2={...d.team2_stats, elo:d.team2_elo};
+  renderStats('s1-name','s1-elo','s1-rows',d.team1,s1,s2);
+  renderStats('s2-name','s2-elo','s2-rows',d.team2,s2,s1);
+
+  const r=document.getElementById('result');
+  r.style.display='block';
+  r.scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>

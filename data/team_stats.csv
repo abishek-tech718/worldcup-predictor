@@ -1,0 +1,68 @@
+team,fifa_rank,world_cups,titles,finals,attack_rating,defense_rating,avg_goals_scored,avg_goals_conceded,region,recent_form,squad_quality,key_player,star_rating
+Argentina,1,18,3,5,94,88,2.1,0.85,South America,95,96,Lionel Messi,5
+France,2,16,2,3,93,90,2.15,0.90,Europe,92,95,Kylian Mbappe,5
+England,5,16,1,2,88,85,1.95,1.05,Europe,88,90,Jude Bellingham,4
+Brazil,5,22,5,7,92,87,2.20,0.90,South America,90,93,Vinicius Jr,5
+Spain,8,16,1,3,89,88,1.85,0.80,Europe,87,91,Pedri,4
+Portugal,6,8,0,1,90,83,1.90,1.00,Europe,85,89,Cristiano Ronaldo,4
+Netherlands,7,13,0,3,87,82,1.85,1.10,Europe,86,88,Virgil van Dijk,4
+Belgium,3,14,0,1,86,83,1.80,1.05,Europe,82,84,Kevin De Bruyne,4
+Italy,9,18,4,6,84,89,1.65,0.85,Europe,80,86,Gianluigi Donnarumma,4
+Germany,16,20,4,8,88,85,1.95,1.05,Europe,83,87,Jamal Musiala,4
+Croatia,10,6,0,2,83,82,1.55,1.05,Europe,79,82,Luka Modric,4
+Uruguay,14,13,2,3,80,79,1.55,1.10,South America,76,78,Darwin Nunez,3
+Morocco,13,6,0,1,76,84,1.10,0.80,Africa,80,82,Achraf Hakimi,4
+Colombia,12,6,0,0,80,77,1.55,1.15,South America,78,79,James Rodriguez,3
+Mexico,13,17,0,0,74,73,1.35,1.30,CONCACAF,70,72,Hirving Lozano,3
+USA,13,11,0,0,72,72,1.20,1.35,CONCACAF,71,71,Christian Pulisic,3
+Japan,18,7,0,0,74,75,1.15,1.20,Asia,76,74,Takefusa Kubo,3
+South_Korea,23,10,0,1,71,70,1.10,1.35,Asia,68,70,Son Heung-min,3
+Senegal,20,3,0,0,74,72,1.20,1.25,Africa,72,71,Sadio Mane,3
+Australia,24,6,0,0,68,68,1.00,1.30,Asia/Pacific,65,66,Mat Ryan,2
+Switzerland,15,12,0,0,77,79,1.25,1.10,Europe,74,77,Granit Xhaka,3
+Denmark,21,5,0,0,78,79,1.30,1.10,Europe,75,78,Christian Eriksen,3
+Sweden,17,12,0,2,76,77,1.35,1.10,Europe,72,74,Alexander Isak,3
+Poland,26,9,0,0,72,72,1.10,1.30,Europe,70,71,Robert Lewandowski,3
+Iran,29,6,0,0,64,71,0.90,1.20,Asia,60,68,Sardar Azmoun,2
+Saudi_Arabia,53,6,0,0,60,63,0.85,1.50,Asia,55,60,Salem Al-Dawsari,2
+Ecuador,44,4,0,0,67,68,1.05,1.30,South America,64,65,Enner Valencia,2
+Ghana,61,4,0,0,63,64,0.95,1.40,Africa,60,62,Andre Ayew,2
+Cameroon,55,8,0,0,63,63,0.95,1.40,Africa,60,61,Andre Onana,2
+Nigeria,40,6,0,0,67,65,1.05,1.40,Africa,65,64,Victor Osimhen,3
+Turkey,37,2,0,1,72,72,1.35,1.20,Europe,70,71,Hakan Calhanoglu,3
+Hungary,55,9,0,2,66,66,1.00,1.40,Europe,62,64,Dominik Szoboszlai,2
+Austria,27,7,0,1,73,74,1.35,1.25,Europe,71,72,Marcel Sabitzer,3
+Serbia,33,4,0,0,70,71,1.05,1.25,Europe,68,69,Dusan Vlahovic,3
+Romania,46,7,0,0,65,67,1.05,1.30,Europe,62,64,Nicolae Stanciu,2
+Chile,25,9,0,0,74,73,1.35,1.25,South America,70,71,Alexis Sanchez,3
+Peru,28,4,0,1,70,71,1.25,1.25,South America,67,69,Paolo Guerrero,2
+Paraguay,45,8,0,1,66,69,1.05,1.20,South America,63,66,Miguel Almiron,2
+Costa_Rica,46,5,0,1,63,70,0.95,1.30,CONCACAF,60,67,Keylor Navas,2
+Algeria,66,4,0,0,63,63,0.95,1.40,Africa,60,61,Riyad Mahrez,2
+Tunisia,30,5,0,0,63,65,0.95,1.35,Africa,60,62,Youssef Msakni,2
+Egypt,35,3,0,0,65,68,0.95,1.25,Africa,63,66,Mohamed Salah,3
+Ivory_Coast,58,3,0,0,65,64,1.05,1.35,Africa,62,62,Franck Kessie,2
+Scotland,47,8,0,0,66,67,1.00,1.25,Europe,63,65,Andy Robertson,2
+Wales,18,2,0,0,70,73,1.00,1.25,Europe,68,71,Gareth Bale,3
+Qatar,58,1,0,0,48,56,0.60,1.80,Asia,42,52,Akram Afif,1
+Canada,49,2,0,0,65,66,1.00,1.35,CONCACAF,63,64,Alphonso Davies,3
+Russia,34,11,0,0,68,70,1.20,1.20,Europe,60,65,Artem Dzyuba,2
+Bolivia,85,7,0,0,50,52,0.65,1.80,South America,45,48,Marcelo Moreno,1
+North_Korea,110,2,0,0,42,50,0.65,2.00,Asia,38,45,Jong Il-Gwan,1
+Honduras,82,3,0,0,50,54,0.65,1.70,CONCACAF,47,50,Antony Lozano,1
+El_Salvador,95,2,0,0,38,47,0.50,2.00,CONCACAF,35,42,Nelson Bonilla,1
+Ireland,48,3,0,0,62,70,0.90,1.20,Europe,60,68,Seamus Coleman,2
+Northern_Ireland,54,3,0,0,61,67,0.90,1.25,Europe,58,64,Steven Davis,2
+Yugoslavia,78,5,0,1,68,68,1.30,1.25,Europe,60,62,historic,2
+Cuba,102,2,0,0,48,52,0.75,1.80,CONCACAF,40,48,historic,1
+New_Zealand,97,2,0,0,46,51,0.60,1.80,Asia/Pacific,38,45,historic,1
+Bulgaria,57,7,0,0,61,63,0.95,1.35,Europe,55,60,Hristo Stoichkov,2
+Greece,49,3,0,0,61,68,0.90,1.20,Europe,58,66,Kostas Mitroglou,2
+Norway,35,3,0,0,69,71,1.15,1.10,Europe,70,70,Erling Haaland,3
+Czechia,36,9,0,1,70,73,1.25,1.20,Europe,67,71,Patrik Schick,3
+Slovenia,57,2,0,0,61,66,0.90,1.25,Europe,60,64,Jan Oblak,2
+Slovakia,48,2,0,0,63,67,0.95,1.25,Europe,61,65,Milan Skriniar,2
+Israel,76,1,0,0,57,62,0.80,1.30,Asia,52,58,Eran Zahavi,2
+East_Germany,78,1,0,0,62,64,0.95,1.30,Europe,50,55,historic,2
+Dutch_East_Indies,120,1,0,0,30,40,0.40,2.50,Asia,25,30,historic,1
+South_Africa,63,1,0,0,56,58,0.85,1.50,Africa,50,55,Percy Tau,2
