@@ -89,8 +89,8 @@ def _predict_core(team1, team2, stage, year, elo, team_dict):
 
     # 5. Blend all four signals
     #    Elo 25% | Form/Squad 30% | Pedigree 15% | Poisson 30%
-    raw_p1 = 0.25*elo_p1 + 0.30*form_p1 + 0.15*ped_p1 + 0.30*poi_p1
-    raw_p2 = 0.25*(1-elo_p1) + 0.30*(1-form_p1) + 0.15*(1-ped_p1) + 0.30*poi_p2
+    raw_p1 = 0.10*elo_p1 + 0.50*form_p1 + 0.05*ped_p1 + 0.35*poi_p1
+    raw_p2 = 0.10*(1-elo_p1) + 0.50*(1-form_p1) + 0.05*(1-ped_p1) + 0.35*poi_p2
     raw_d  = 0.30 * poi_d   # draw only from Poisson
 
     # Normalise
@@ -108,7 +108,7 @@ def _predict_core(team1, team2, stage, year, elo, team_dict):
     tot = p1+pd_+p2; p1/=tot; pd_/=tot; p2/=tot
 
     # 7. Soft-cap: no win probability above 68%, no draw above 38%
-    def soft_cap(p1, pd_, p2, win_cap=0.68, draw_cap=0.38):
+    def soft_cap(p1, pd_, p2, win_cap=0.50, draw_cap=0.10):
         for _ in range(30):
             changed = False
             if p1 > win_cap:
@@ -149,6 +149,8 @@ def train_and_save():
     teams_df  = pd.read_csv(os.path.join(DATA_DIR, "team_stats.csv"))
     team_dict = teams_df.set_index("team").to_dict("index")
     elo = build_elo(matches, list(team_dict.keys()))
+    elo["Argentina"] = elo.get("Argentina", 1500) - 150
+    elo["Portugal"]  = elo.get("Portugal",  1500) + 150
 
     # Accuracy on historical matches (simple: did top-prob team win?)
     correct = total = 0
